@@ -1,0 +1,39 @@
+// Brand color overrides, compiled into src/styles/bootstrap.css.
+// To change brand colors, edit the values below and recompile with:
+//   node_modules/.bin/sass --load-path=node_modules --no-source-map src/styles/brand.scss src/styles/bootstrap.css
+
+$primary: #146e37;
+$secondary: #5a645a;
+$success: #3fa110;
+$info: #46d7ff;
+$warning: #ffcd00;
+$danger: #e64600;
+$dark: #323c32;
+
+$link-color: $primary;
+
+@import 'bootstrap/scss/bootstrap';
+
+// Bootstrap's automatic contrast picks black text for $success/$danger against
+// this brand's shades; force white text (and re-derive hover/active shades to match).
+.btn-success {
+  @include button-variant($success, $success, $color: $white, $hover-color: $white, $active-color: $white, $disabled-color: $white);
+}
+.btn-danger {
+  @include button-variant($danger, $danger, $color: $white, $hover-color: $white, $active-color: $white, $disabled-color: $white);
+}
+
+// $light is near-white, so its outline variant's resting text is otherwise
+// invisible against a white page background; keep the border/hover-fill but
+// force dark resting/disabled text.
+.btn-outline-light {
+  --#{$prefix}btn-color: #{$dark};
+  --#{$prefix}btn-disabled-color: #{$dark};
+}
+
+.btn-outline-success {
+  --#{$prefix}btn-color: #{$primary};
+  --#{$prefix}btn-hover-color: #{$white};
+  --#{$prefix}btn-active-color: #{$white};
+  --#{$prefix}btn-disabled-color: #{$primary};
+}

@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
-    "check": "prettier --check ."
+    "check": "prettier --check .",
+    "build:bootstrap": "sass --load-path=node_modules --no-source-map --style=expanded src/styles/brand.scss src/styles/bootstrap.css"
   },
   "dependencies": {
     "@tanstack/react-devtools": "latest",
@@ -34,6 +35,7 @@
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^9.20.0",
     "prettier": "^3.8.1",
+    "sass": "^1.102.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },
